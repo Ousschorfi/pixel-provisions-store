@@ -48,6 +48,7 @@ const Navbar = () => {
               0
             </span>
           </Button>
+          <ThemeToggle />
         </div>
       </div>
 
