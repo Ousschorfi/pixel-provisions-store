@@ -47,12 +47,6 @@ const Navbar = () => {
               0
             </span>
           </Button>
-          <Button variant="ghost" size="icon">
-            <User className="h-5 w-5" />
-          </Button>
-          <Button className="hidden md:flex bg-primary text-primary-foreground hover:bg-primary/80 font-display text-xs tracking-wider">
-            Sign In
-          </Button>
         </div>
       </div>
 
