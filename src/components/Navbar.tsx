@@ -1,4 +1,5 @@
-import { Search, ShoppingCart, User, Menu, ChevronDown } from "lucide-react";
+import { Search, ShoppingCart } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import logo from "@/assets/logo.jpg";
