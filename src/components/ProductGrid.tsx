@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Star } from "lucide-react";
+import { useLocale } from "@/contexts/LocaleContext";
 
 interface Product {
   id: number;
@@ -30,60 +31,62 @@ const products: Product[] = [
   { id: 12, name: "Hogwarts Legacy", image: "🧙", price: 22.99, originalPrice: 59.99, discount: 62, rating: 4.7, reviews: 11200, platform: "Steam" },
 ];
 
-const ProductCard = ({ product }: { product: Product }) => (
-  <div className="group bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all card-glow">
-    {/* Image area */}
-    <div className="relative h-36 bg-muted flex items-center justify-center text-5xl">
-      {product.tag && (
-        <Badge className="absolute top-2 left-2 bg-primary text-primary-foreground text-[10px] font-display tracking-wider">
-          {product.tag}
-        </Badge>
-      )}
-      {product.discount && product.discount >= 50 && (
-        <Badge className="absolute top-2 right-2 bg-destructive text-destructive-foreground text-[10px]">
-          -{product.discount}%
-        </Badge>
-      )}
-      <span>{product.image}</span>
-    </div>
+const ProductCard = ({ product }: { product: Product }) => {
+  const { formatPrice } = useLocale();
 
-    {/* Info */}
-    <div className="p-3">
-      {product.platform && (
-        <span className="text-[10px] text-accent font-display tracking-wider uppercase">{product.platform}</span>
-      )}
-      <h3 className="text-sm font-medium text-foreground mt-1 line-clamp-2 leading-tight">{product.name}</h3>
-
-      <div className="flex items-center gap-1 mt-2">
-        <Star className="h-3 w-3 fill-gold text-gold" />
-        <span className="text-xs text-muted-foreground">{product.rating} ({product.reviews.toLocaleString()})</span>
+  return (
+    <div className="group bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all card-glow">
+      <div className="relative h-36 bg-muted flex items-center justify-center text-5xl">
+        {product.tag && (
+          <Badge className="absolute top-2 left-2 bg-primary text-primary-foreground text-[10px] font-display tracking-wider">
+            {product.tag}
+          </Badge>
+        )}
+        {product.discount && product.discount >= 50 && (
+          <Badge className="absolute top-2 right-2 bg-destructive text-destructive-foreground text-[10px]">
+            -{product.discount}%
+          </Badge>
+        )}
+        <span>{product.image}</span>
       </div>
 
-      <div className="flex items-center justify-between mt-3">
-        <div>
-          <span className="text-lg font-bold text-foreground">${product.price}</span>
-          {product.originalPrice && (
-            <span className="text-xs text-muted-foreground line-through ml-1">${product.originalPrice}</span>
-          )}
+      <div className="p-3">
+        {product.platform && (
+          <span className="text-[10px] text-accent font-display tracking-wider uppercase">{product.platform}</span>
+        )}
+        <h3 className="text-sm font-medium text-foreground mt-1 line-clamp-2 leading-tight">{product.name}</h3>
+
+        <div className="flex items-center gap-1 mt-2">
+          <Star className="h-3 w-3 fill-gold text-gold" />
+          <span className="text-xs text-muted-foreground">{product.rating} ({product.reviews.toLocaleString()})</span>
         </div>
-        <Button size="icon" variant="ghost" className="h-8 w-8 hover:bg-primary/10 hover:text-primary">
-          <ShoppingCart className="h-4 w-4" />
-        </Button>
+
+        <div className="flex items-center justify-between mt-3">
+          <div>
+            <span className="text-lg font-bold text-foreground">{formatPrice(product.price)}</span>
+            {product.originalPrice && (
+              <span className="text-xs text-muted-foreground line-through ml-1">{formatPrice(product.originalPrice)}</span>
+            )}
+          </div>
+          <Button size="icon" variant="ghost" className="h-8 w-8 hover:bg-primary/10 hover:text-primary">
+            <ShoppingCart className="h-4 w-4" />
+          </Button>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const ProductGrid = () => {
+  const { t } = useLocale();
+
   return (
     <section className="py-12">
       <div className="container">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="font-display text-2xl font-bold text-foreground">
-            🔥 Hot Deals
-          </h2>
+          <h2 className="font-display text-2xl font-bold text-foreground">{t("products.title")}</h2>
           <Button variant="link" className="text-primary font-display text-xs tracking-wider">
-            View All →
+            {t("products.view_all")}
           </Button>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
